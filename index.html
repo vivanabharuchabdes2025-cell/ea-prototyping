@@ -20,6 +20,160 @@
                 visibility: hidden !important;
             }
         </style>
+        <style>
+            @media screen and (max-width: 767px) {
+                html,
+                body {
+                    width: 100%;
+                    overflow-x: hidden;
+                }
+
+                body h1,
+                body h2,
+                body h3,
+                body p,
+                body a,
+                body .text-block,
+                body .team-block-info,
+                body .gallery-block {
+                    text-align: center;
+                }
+
+                .hero-heading-center,
+                .team-slider,
+                .gallery-slider,
+                .gallery-overview,
+                .features-list {
+                    padding: 40px 16px;
+                }
+
+                .hero-heading-center {
+                    padding-top: 24px;
+                    padding-bottom: 24px;
+                }
+
+                .hero-heading-center > .image {
+                    width: 100%;
+                    max-width: 100%;
+                    height: auto;
+                    margin: 0 auto;
+                }
+
+                .hero-heading-center h1.centered-heading,
+                .team-slider h2.centered-heading,
+                body .heading,
+                body .heading-2,
+                body .heading-3 {
+                    font-size: clamp(2rem, 10vw, 3rem);
+                    line-height: 1.1;
+                    overflow-wrap: break-word;
+                }
+
+                body .centered-subheading,
+                body .team-member-text,
+                body .paragraph,
+                body .paragraph-2,
+                body .paragraph-3,
+                body .paragraph-4 {
+                    width: 100%;
+                    max-width: 100%;
+                    margin-left: auto;
+                    margin-right: auto;
+                    font-size: clamp(1rem, 4.5vw, 1.25rem);
+                    line-height: 1.5;
+                    overflow-wrap: break-word;
+                    text-align: center;
+                }
+
+                .container,
+                .container-2 {
+                    width: 100%;
+                    max-width: 100%;
+                    padding-left: 0;
+                    padding-right: 0;
+                }
+
+                .team-slider-wrapper,
+                .team-slide-wrapper,
+                .team-block,
+                .team-block-info {
+                    width: 100%;
+                    max-width: 100%;
+                    min-width: 0;
+                }
+
+                .team-slider-wrapper {
+                    margin-left: 0;
+                    margin-right: 0;
+                }
+
+                .team-block {
+                    flex-direction: column;
+                    align-items: center;
+                }
+
+                .team-member-image-two,
+                .gallery-image,
+                .gallery-slide-image img {
+                    display: block;
+                    width: 100%;
+                    max-width: 100%;
+                    height: auto;
+                    margin-left: auto;
+                    margin-right: auto;
+                    object-fit: contain;
+                }
+
+                .gallery-wrapper {
+                    width: 100%;
+                    grid-template-columns: minmax(0, 1fr);
+                    grid-column-gap: 0;
+                    grid-row-gap: 32px;
+                    margin: 0;
+                }
+
+                .gallery-block,
+                .gallery-grid,
+                .gallery-slide,
+                .gallery-slide-image {
+                    width: 100%;
+                    max-width: 100%;
+                    min-width: 0;
+                }
+
+                .gallery-block {
+                    align-items: center;
+                }
+
+                .gallery-grid {
+                    grid-template-columns: minmax(0, 1fr);
+                    grid-row-gap: 16px;
+                }
+
+                .gallery-slide {
+                    margin-left: 0;
+                    margin-right: 0;
+                }
+
+                .gallery-slider-right {
+                    left: auto;
+                    right: 0;
+                }
+
+                .features-right {
+                    width: 100%;
+                    max-width: 100%;
+                    margin: 24px auto 0;
+                    padding: 0;
+                    align-items: center;
+                    text-align: center;
+                }
+
+                .features-block-two {
+                    align-items: center;
+                }
+            }
+        </style>
         <link href="https://fonts.googleapis.com" rel="preconnect">
         <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous">
         <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script>

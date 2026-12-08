@@ -351,7 +351,39 @@
             src="https://cdn.prod.website-files.com/6af5815b417f25904f7d5e4f/js/webflow.1fbec128.921bcf3b24de594b.js"
             type="text/javascript" integrity="sha384-CBgHCpnBX9e6068QcOLCspwcJDkhTcsKmnQ/61XCZobvQF92Jr10NE25UiGA7wXv"
             crossorigin="anonymous"></script>
-    
+        <script>
+            (function () {
+                var artwork = document.querySelector(".hero-heading-center .image");
+                if (!artwork || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    return;
+                }
+
+                var initialOpacity = 0.5;
+                var fadeDistance = Math.max(window.innerHeight, 1);
+                var scheduled = false;
+
+                function updateOpacity() {
+                    var progress = Math.min(window.scrollY / fadeDistance, 1);
+                    artwork.style.opacity = String(initialOpacity * (1 - progress));
+                    scheduled = false;
+                }
+
+                function scheduleUpdate() {
+                    if (!scheduled) {
+                        scheduled = true;
+                        window.requestAnimationFrame(updateOpacity);
+                    }
+                }
+
+                window.addEventListener("scroll", scheduleUpdate, { passive: true });
+                window.addEventListener("resize", function () {
+                    fadeDistance = Math.max(window.innerHeight, 1);
+                    scheduleUpdate();
+                });
+                updateOpacity();
+            })();
+        </script>
+
 </body>
 
 </html>

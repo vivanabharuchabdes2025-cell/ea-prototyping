@@ -39,7 +39,7 @@
                 src="files/octopus.jpeg"
                 loading="lazy" sizes="(max-width: 1161px) 100vw, 1161px"
                 alt="" class="image"
-                style="display: block; margin-left: auto; margin-right: auto; translate: none; rotate: none; scale: none; opacity:50%; transform: translate3d(0px, 0px, 0px);">
+                style="display: block; width: 100%; max-width: 1137px; height: auto; margin-left: auto; margin-right: auto; translate: none; rotate: none; scale: none; opacity: 50%; transform: translate3d(0px, 0px, 0px);">
             <div class="container">
                 <h1 class="centered-heading margin-bottom-32px"
                     style="translate: none; rotate: none; scale: none; transform: translate3d(0px, 0px, 0px);">PORTFOLIO
@@ -358,29 +358,16 @@
                     return;
                 }
 
-                var initialOpacity = 0.5;
-                var fadeDistance = Math.max(window.innerHeight, 1);
-                var scheduled = false;
-
-                function updateOpacity() {
-                    var progress = Math.min(window.scrollY / fadeDistance, 1);
-                    artwork.style.opacity = String(initialOpacity * (1 - progress));
-                    scheduled = false;
+                function fadeArtwork() {
+                    artwork.style.transition = "opacity 12s ease";
+                    artwork.style.opacity = "0";
+                    window.removeEventListener("scroll", fadeArtwork);
                 }
 
-                function scheduleUpdate() {
-                    if (!scheduled) {
-                        scheduled = true;
-                        window.requestAnimationFrame(updateOpacity);
-                    }
+                window.addEventListener("scroll", fadeArtwork, { passive: true });
+                if (window.scrollY > 0) {
+                    fadeArtwork();
                 }
-
-                window.addEventListener("scroll", scheduleUpdate, { passive: true });
-                window.addEventListener("resize", function () {
-                    fadeDistance = Math.max(window.innerHeight, 1);
-                    scheduleUpdate();
-                });
-                updateOpacity();
             })();
         </script>
 
